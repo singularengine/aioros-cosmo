@@ -255,7 +255,7 @@
                 <ContentPresenter Name="PART_Media" Content="{TemplateBinding Media}" HorizontalAlignment="Center" Margin="0,0,0,8"
                                   IsVisible="{TemplateBinding Media, Converter={x:Static ObjectConverters.IsNotNull}}" />
                 <ContentPresenter Name="PART_Title" Content="{TemplateBinding Title}" FontSize="18" FontWeight="Medium" TextBlock.LineHeight="28" LetterSpacing="-0.45"
-                                  HorizontalAlignment="Center" IsVisible="{TemplateBinding Title, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                                  TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" IsVisible="{TemplateBinding Title, Converter={x:Static ObjectConverters.IsNotNull}}" />
                 <ContentPresenter Name="PART_Description" Content="{TemplateBinding Description}" FontSize="14" TextBlock.LineHeight="22.75"
                                   Foreground="{DynamicResource CosmoMutedForegroundBrush}" TextWrapping="Wrap" TextAlignment="Center"
                                   HorizontalAlignment="Center" IsVisible="{TemplateBinding Description, Converter={x:Static ObjectConverters.IsNotNull}}" />

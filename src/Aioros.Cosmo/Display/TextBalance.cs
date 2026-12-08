@@ -54,7 +54,8 @@ internal static class TextBalance
     private static void Changed(object? sender, AvaloniaPropertyChangedEventArgs e)
     {
         if (e.Property == TextBlock.TextProperty || e.Property == TextBlock.FontSizeProperty || e.Property == TextBlock.FontWeightProperty
-            || e.Property == TextBlock.FontFamilyProperty || e.Property == TextBlock.LineHeightProperty)
+            || e.Property == TextBlock.FontFamilyProperty || e.Property == TextBlock.LineHeightProperty
+            || e.Property == TextBlock.TextAlignmentProperty || e.Property == TextBlock.LetterSpacingProperty)
         {
             Balance((TextBlock)sender!);
         }
@@ -98,7 +99,7 @@ internal static class TextBalance
             }
         }
 
-        var extra = width - fit;
+        var extra = width - Math.Clamp(Lines(text, fit).Max(static line => line.WidthIncludingTrailingWhitespace), fit, width);
         text.Padding = text.TextAlignment switch
         {
             TextAlignment.Center => new Thickness(padding.Left + extra / 2, padding.Top, padding.Right + extra / 2, padding.Bottom),
