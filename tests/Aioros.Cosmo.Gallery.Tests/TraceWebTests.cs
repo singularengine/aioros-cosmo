@@ -92,10 +92,10 @@ public sealed class TraceWebTests(GalleryHost gallery, Browser browser)
         const string Label = "() => [...document.querySelectorAll('#fixture *')].filter((el) => /the pnpm output/.test(el.textContent) && !el.children.length && el.checkVisibility()).map((el) => el.textContent).join()";
         var states = new List<string> { $"{await open.EvaluateAsync<bool>(Shown)} {await open.EvaluateAsync<string>(Label)}" };
         await open.GetByRole(Microsoft.Playwright.AriaRole.Button, new() { Name = "Show the pnpm output" }).ClickAsync();
-        await open.WaitForFunctionAsync($"() => ({Shown})() && /Hide/.test(({Label})())", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(open, $"() => ({Shown})() && /Hide/.test(({Label})())", null, new() { PollingInterval = 20 });
         states.Add($"True {await open.EvaluateAsync<string>(Label)}");
         await open.GetByText("Ran pnpm --version").ClickAsync();
-        await open.WaitForFunctionAsync($"() => !({Shown})() && /Show/.test(({Label})())", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(open, $"() => !({Shown})() && /Show/.test(({Label})())", null, new() { PollingInterval = 20 });
         states.Add($"False {await open.EvaluateAsync<string>(Label)}");
         await open.Context.CloseAsync();
         string[] expected = ["False Show the pnpm output", "True Hide the pnpm output", "False Show the pnpm output"];

@@ -201,15 +201,15 @@ public sealed class ChatWebTests(GalleryHost gallery, Browser browser)
         var posts = 0;
         start.Request += (_, request) => posts += request.Method == "POST" ? 1 : 0;
         await start.ClickAsync("#fixture button[aria-label='Scroll to end']");
-        await start.WaitForFunctionAsync($"() => getComputedStyle({Button}).display === 'none'", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(start, $"() => getComputedStyle({Button}).display === 'none'", null, new() { PollingInterval = 20 });
         var scrolled = await start.EvaluateAsync<bool>($"() => {{ const v = {Viewer}; return v.scrollHeight - v.clientHeight - v.scrollTop <= 1 }}");
         await start.Context.CloseAsync();
 
         var end = await browser.FixtureAsync(gallery.Address, "message-scroller-end", "light");
         await end.EvaluateAsync($"() => {{ const v = {Viewer}; v.scrollTop = v.scrollTop - 120 }}");
-        await end.WaitForFunctionAsync($"() => getComputedStyle({Button}).display !== 'none'", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(end, $"() => getComputedStyle({Button}).display !== 'none'", null, new() { PollingInterval = 20 });
         await end.EvaluateAsync($"() => {{ const v = {Viewer}; v.scrollTop = 0 }}");
-        await end.WaitForFunctionAsync($"() => getComputedStyle({Button}).display === 'none'", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(end, $"() => getComputedStyle({Button}).display === 'none'", null, new() { PollingInterval = 20 });
         await end.EvaluateAsync($"() => {{ const list = {Viewer}.firstElementChild; const copy = list.lastElementChild.cloneNode(true); copy.querySelector('div div div div div div').textContent = 'Shipped.'; list.append(copy) }}");
         var followed = await end.EvaluateAsync<bool>($"() => {{ const v = {Viewer}, last = [...v.querySelectorAll('div')].filter((d) => d.textContent === 'Shipped.').pop(); return v.scrollTop === 0 && last.getBoundingClientRect().bottom <= v.getBoundingClientRect().bottom }}");
         await end.Context.CloseAsync();
@@ -316,10 +316,10 @@ public sealed class ChatWebTests(GalleryHost gallery, Browser browser)
             """;
         var closed = string.Join('|', await collapsible.EvaluateAsync<string[]>(State));
         await collapsible.GetByRole(AriaRole.Button, new() { Name = "Show more" }).ClickAsync();
-        await collapsible.WaitForFunctionAsync("() => [...document.querySelectorAll('#fixture button')].some((el) => el.innerText.trim() === 'Show less')", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(collapsible, "() => [...document.querySelectorAll('#fixture button')].some((el) => el.innerText.trim() === 'Show less')", null, new() { PollingInterval = 20 });
         var open = string.Join('|', await collapsible.EvaluateAsync<string[]>(State));
         await collapsible.GetByRole(AriaRole.Button, new() { Name = "Show less" }).ClickAsync();
-        await collapsible.WaitForFunctionAsync("() => [...document.querySelectorAll('#fixture button')].some((el) => el.innerText.trim() === 'Show more')", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(collapsible, "() => [...document.querySelectorAll('#fixture button')].some((el) => el.innerText.trim() === 'Show more')", null, new() { PollingInterval = 20 });
         var again = string.Join('|', await collapsible.EvaluateAsync<string[]>(State));
         await collapsible.Context.CloseAsync();
 

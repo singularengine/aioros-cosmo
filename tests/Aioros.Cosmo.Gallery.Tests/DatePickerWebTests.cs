@@ -42,7 +42,7 @@ public sealed class DatePickerWebTests(GalleryHost gallery, Browser browser)
         var answered = page.WaitForResponseAsync(response => response.Request.Method == "POST");
         await page.ClickAsync(Open + " td button:text-is('18')");
         await answered;
-        await page.WaitForFunctionAsync($"() => document.querySelector('{Field}').value === 'June 18th, 2025'", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, $"() => document.querySelector('{Field}').value === 'June 18th, 2025'", null, new() { PollingInterval = 20 });
         var closed = await page.Locator(Open).CountAsync();
         await page.Context.CloseAsync();
         return shown == "June 12th, 2025" && caption == "June 2025" && opened == (1, 0) && closed == 0

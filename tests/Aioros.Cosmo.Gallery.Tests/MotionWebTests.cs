@@ -150,7 +150,7 @@ public sealed class MotionWebTests(GalleryHost gallery, Browser browser)
         var triggers = page.Locator("main [data-hover-open]");
         var switches = await page.EvaluateAsync<bool[]>("() => [...document.querySelectorAll('main [data-hover-open]')].map((button) => button.hasAttribute('data-switch'))");
         await triggers.Nth(0).HoverAsync();
-        await page.WaitForFunctionAsync("() => document.querySelector('main [data-hover-open] + [popover]').matches(':popover-open')");
+        await Browser.UntilAsync(page, "() => document.querySelector('main [data-hover-open] + [popover]').matches(':popover-open')");
         await triggers.Nth(1).HoverAsync();
         var motions = await page.EvaluateAsync<string[]>("""
             () => {
@@ -194,7 +194,7 @@ public sealed class MotionWebTests(GalleryHost gallery, Browser browser)
             """);
         var trigger = page.Locator("main .tip").First;
         await trigger.HoverAsync();
-        await page.WaitForFunctionAsync("() => getComputedStyle(document.querySelector('main .tip > .tt')).visibility === 'visible'");
+        await Browser.UntilAsync(page, "() => getComputedStyle(document.querySelector('main .tip > .tt')).visibility === 'visible'");
         var animation = await page.EvaluateAsync<string>("() => getComputedStyle(document.querySelector('main .tip > .tt')).animationName");
         await page.Context.CloseAsync();
 

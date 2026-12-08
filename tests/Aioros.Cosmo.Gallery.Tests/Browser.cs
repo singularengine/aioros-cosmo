@@ -179,9 +179,19 @@ public sealed class Browser : IAsyncLifetime
     public static async Task ScrollsAsync(IPage page) =>
         await page.EvaluateAsync("u => document.querySelector('[data-aioros-scrolls]') ? import(u).then(() => 0) : 0", Aioros.Targets.Ssr.Documents.ScrollScript.Path);
 
+    /// <summary>
+    /// Waits until <paramref name="predicate"/> holds in the page: a function, called with <paramref name="arg"/>, or an
+    /// expression. Playwright evaluates the text it is given with the page's <c>eval</c>, which the Gallery's policy
+    /// (<c>script-src 'self'</c>) allows only on the first check, made from the protocol, and blocks on every later poll
+    /// unless the text is a function it keeps. The predicate is wrapped in a function, so every check after the first calls
+    /// it and none evaluates a string.
+    /// </summary>
+    public static Task<IJSHandle> UntilAsync(IPage page, string predicate, object? arg = null, PageWaitForFunctionOptions? options = null) =>
+        page.MainFrame.WaitForFunctionAsync($"(arg) => {{ const held = (\n{predicate}\n); return typeof held === 'function' ? held(arg) : held }}", arg, new() { PollingInterval = options?.PollingInterval, Timeout = options?.Timeout });
+
     /// <summary>Waits until the page's finite animations and transitions have ended (an overlay's entrance), so it is read at rest.</summary>
     public static async Task AtRestAsync(IPage page) =>
-        await page.WaitForFunctionAsync("() => document.getAnimations().filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity).every((animation) => animation.playState !== 'running')", null, new() { PollingInterval = 20 });
+        await UntilAsync(page,"() => document.getAnimations().filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity).every((animation) => animation.playState !== 'running')", null, new() { PollingInterval = 20 });
 
     /// <summary>Opens a fixture page in a theme with transitions off and its fonts loaded, in a viewport of the given height.</summary>
     public async Task<IPage> FixtureAsync(Uri gallery, string fixture, string theme, int height = 900, int width = 1000)

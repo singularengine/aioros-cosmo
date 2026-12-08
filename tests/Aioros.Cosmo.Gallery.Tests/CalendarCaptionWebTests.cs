@@ -38,7 +38,7 @@ public sealed class CalendarCaptionWebTests(GalleryHost gallery, Browser browser
         var answered = page.WaitForResponseAsync(response => response.Request.Method == "POST");
         await page.Locator("#fixture select").First.SelectOptionAsync(new Microsoft.Playwright.SelectOptionValue { Label = "Sep" });
         await answered;
-        await page.WaitForFunctionAsync("() => document.querySelector('#fixture select').options[document.querySelector('#fixture select').selectedIndex].text === 'Sep'", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "() => document.querySelector('#fixture select').options[document.querySelector('#fixture select').selectedIndex].text === 'Sep'", null, new() { PollingInterval = 20 });
         var after = await page.EvaluateAsync<string>(Selects);
         var first = await page.EvaluateAsync<string>("() => [...document.querySelectorAll('#fixture tbody tr:not([hidden]) td button')][0].textContent.trim()");
         await page.Context.CloseAsync();

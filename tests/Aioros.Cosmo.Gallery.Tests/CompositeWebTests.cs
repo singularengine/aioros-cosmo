@@ -297,7 +297,7 @@ public sealed class CompositeWebTests(GalleryHost gallery, Browser browser)
         const string Shown = "[...document.querySelectorAll(\"" + Triggers + "\")].map((button) => button.innerText.trim() + ':' + document.getElementById(button.getAttribute('popovertarget')).matches(':popover-open') + ':' + [...document.getElementById(button.getAttribute('popovertarget')).querySelectorAll('[aria-checked=true]')].map((option) => option.innerText.trim()).join('+'))";
         var page = await browser.PageAsync(gallery.Address, "light", 1280);
         await page.GotoAsync(new Uri(gallery.Address, "components/combobox").ToString());
-        await page.WaitForFunctionAsync("() => [...document.scripts].length > 0 && performance.getEntriesByType('resource').some((entry) => entry.name.includes('/_aioros/choice/'))", null, new() { Timeout = 10000 });
+        await Browser.UntilAsync(page, "() => [...document.scripts].length > 0 && performance.getEntriesByType('resource').some((entry) => entry.name.includes('/_aioros/choice/'))", null, new() { Timeout = 10000 });
         var posts = new List<string>();
         page.Request += (_, request) =>
         {
@@ -340,7 +340,7 @@ public sealed class CompositeWebTests(GalleryHost gallery, Browser browser)
         await page.Locator("main tbody input[type=checkbox]").First.CheckAsync();
         await page.WaitForSelectorAsync("text=1 of 12 row(s) selected.");
         await page.Locator("main button:has-text('Next')").Last.ClickAsync();
-        await page.WaitForFunctionAsync("() => document.querySelector('main tbody tr td:nth-child(3)')?.textContent.trim().startsWith('olivia')", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "() => document.querySelector('main tbody tr td:nth-child(3)')?.textContent.trim().startsWith('olivia')", null, new() { PollingInterval = 20 });
         var second = await page.EvaluateAsync<string[]>("[...document.querySelectorAll('main tbody tr td:nth-child(3)')].map((cell) => cell.textContent.trim().split('@')[0])");
         await page.Locator("main input[placeholder='Filter emails...']").First.FillAsync("ia");
         await page.WaitForSelectorAsync("text=0 of 3 row(s) selected.");
@@ -370,14 +370,14 @@ public sealed class CompositeWebTests(GalleryHost gallery, Browser browser)
             var tipOpen = await page.EvaluateAsync<string>(Tip);
             await page.Mouse.MoveAsync(0, 0);
             await page.Keyboard.PressAsync("Control+b");
-            await page.WaitForFunctionAsync("() => Math.round(document.querySelector('#fixture nav').getBoundingClientRect().width) === 48", null, new() { PollingInterval = 20 });
+            await Browser.UntilAsync(page, "() => Math.round(document.querySelector('#fixture nav').getBoundingClientRect().width) === 48", null, new() { PollingInterval = 20 });
             var folded = (await page.EvaluateAsync<int[]>(Column))[0];
             await page.HoverAsync("#fixture nav button:has-text('Playground')");
-            await page.WaitForFunctionAsync(Tip + " === 'visible'", null, new() { PollingInterval = 20 });
+            await Browser.UntilAsync(page, Tip + " === 'visible'", null, new() { PollingInterval = 20 });
             var expanded = await page.Locator("#fixture button[data-aioros-flips]").Last.GetAttributeAsync("aria-expanded");
             var button = await page.EvaluateAsync<int>("Math.round([...document.querySelectorAll('#fixture nav button')].find((b) => b.textContent.includes('Playground')).getBoundingClientRect().width)");
             await page.Keyboard.PressAsync("Control+b");
-            await page.WaitForFunctionAsync("() => Math.round(document.querySelector('#fixture nav').getBoundingClientRect().width) === 256", null, new() { PollingInterval = 20 });
+            await Browser.UntilAsync(page, "() => Math.round(document.querySelector('#fixture nav').getBoundingClientRect().width) === 256", null, new() { PollingInterval = 20 });
             var errors = trigger.Count == 1 && icon > 0 && rule.Width == 1 && rule.Height == 16 && text.Contains("Platform", StringComparison.Ordinal) && text.Contains("Playground", StringComparison.Ordinal) ? new List<string>() : [$"{theme}: trigger {trigger.Count} icon {icon}, rule {rule.Width}x{rule.Height}, {text}"];
             errors.AddRange(background.Length > 0 && CssColor.Parse(background[0]).Near(CssColor.Parse(reference.Single(element => element.Slot == "sidebar-inner").Background)) ? [] : [$"{theme}: column {string.Join(',', background)}"]);
             errors.AddRange(open.SequenceEqual([256, 280]) && hit ? [] : [$"{theme}: column {string.Join(',', open)}, Playground hit {hit}"]);
@@ -479,10 +479,10 @@ public sealed class CompositeWebTests(GalleryHost gallery, Browser browser)
         var opened = await page.EvaluateAsync<string>(Sheet);
         var sent = requests;
         await page.Keyboard.PressAsync("Escape");
-        await page.WaitForFunctionAsync("() => !document.querySelector('dialog[data-aioros-sheet]').open", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "() => !document.querySelector('dialog[data-aioros-sheet]').open", null, new() { PollingInterval = 20 });
         await trigger.ClickAsync();
         await page.Mouse.ClickAsync(350, 400);
-        await page.WaitForFunctionAsync("() => !document.querySelector('dialog[data-aioros-sheet]').open", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "() => !document.querySelector('dialog[data-aioros-sheet]').open", null, new() { PollingInterval = 20 });
         await page.SetViewportSizeAsync(1200, 900);
         var answered = page.WaitForResponseAsync(response => response.Request.Method == "POST");
         await trigger.ClickAsync();
