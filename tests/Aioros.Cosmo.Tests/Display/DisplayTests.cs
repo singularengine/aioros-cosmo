@@ -347,6 +347,36 @@ public sealed class DisplayTests(DesktopSession desktop)
     }
 
     [Fact]
+    [Trait("AC", "EMPTY-04")]
+    public async Task AWrappedEmptyTitleIsCenteredAsync()
+    {
+        var parts = await desktop.RunAsync(() =>
+        {
+            var empty = new Empty { Title = "No items have been recorded for this account yet", Description = "Items will show up here once something happens." };
+            var window = Windows.Show(new Border { Width = 300, Child = empty }, ThemeVariant.Light);
+            using var frame = Windows.Capture(window);
+            return ((string[])["PART_Title", "PART_Description"]).Select(part =>
+            {
+                var text = Windows.Part<ContentPresenter>(empty, part).GetVisualDescendants().OfType<TextBlock>().Single();
+                var origin = text.TranslatePoint(default, window)!.Value;
+                var count = text.TextLayout.TextLines.Count;
+                var band = text.Bounds.Height / count;
+                var center = origin.X + text.Bounds.Width / 2;
+                var lines = Enumerable.Range(0, count).Select(line =>
+                {
+                    var inked = Enumerable.Range((int)origin.X, (int)text.Bounds.Width)
+                        .Where(x => Enumerable.Range((int)(origin.Y + line * band), (int)band).Any(y => frame.GetPixel(x, y).Red < 160)).ToList();
+                    return inked.Count == 0 ? double.NaN : Math.Abs((inked[0] + inked[^1] + 1) / 2.0 - center);
+                }).ToList();
+
+                return lines;
+            }).ToList();
+        });
+
+        Assert.All(parts, static lines => Assert.True(lines.Count > 1 && lines.TrueForAll(static offset => offset < 2), string.Join(", ", lines)));
+    }
+
+    [Fact]
     [Trait("AC", "EMPTY-02")]
     public async Task EmptyStatesAreShadcnsAsync()
     {
