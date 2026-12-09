@@ -17,7 +17,7 @@ The quickest way in is the template. It creates an app with a dashboard, a sideb
 
 ```bash
 dotnet tool install -g Aioros.Cli --prerelease
-dotnet new install Aioros.Cosmo.Templates@0.1.0-preview.1
+dotnet new install Aioros.Cosmo.Templates@0.1.0-preview.2
 dotnet new cosmo -n Shop --color Blue --radius Large
 cd Shop
 aioros dev
@@ -30,7 +30,7 @@ aioros dev
 In an existing [Aioros](https://github.com/singularengine/aioros) app:
 
 ```bash
-dotnet add package Aioros.Cosmo --version 0.1.0-preview.1
+dotnet add package Aioros.Cosmo --version 0.1.0-preview.2
 ```
 
 Two more packages are optional: `Aioros.Cosmo.Charts` for charts through [Aioros.Pictor](https://github.com/singularengine/aioros-pictor), and `Aioros.Cosmo.Markdown` for rendering Markdown.

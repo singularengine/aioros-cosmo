@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    <AiorosVersion>0.1.0-preview.1</AiorosVersion>
+    <AiorosVersion>0.1.0-preview.8</AiorosVersion>
     <PictorVersion>0.1.0-preview.1</PictorVersion>
   </PropertyGroup>
   <ItemGroup>
