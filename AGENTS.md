@@ -21,7 +21,7 @@ dotnet build Aioros.Cosmo.slnx -m:4
 dotnet test --solution Aioros.Cosmo.slnx
 ```
 
-The SDK is Aioros's (`global.json`, 10.0.404): link Aioros's repository-local SDK with
+The SDK is Aioros's (`global.json`, 10.0.405): link Aioros's repository-local SDK with
 `ln -s ../aioros/.dotnet .dotnet` or install it there with `eng/install-sdk.sh`. CI's `dependencies` workflow fails when that
 SDK lags a security release of .NET or a package has a known advisory (`eng/check-dependencies.py`, as Aioros's). Aioros and Aioros.Pictor come from nuget.org.
 npm is used only inside `tools/` folders (`tools/shadcn`), and `node_modules` is never committed.
