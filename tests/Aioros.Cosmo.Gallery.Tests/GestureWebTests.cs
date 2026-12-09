@@ -62,19 +62,19 @@ public sealed class GestureWebTests(GalleryHost gallery, Browser browser)
 
     /// <summary>Waits until the page's entrances and transitions have ended, the cards' expiries aside.</summary>
     private static async Task RestAsync(IPage page) =>
-        await page.WaitForFunctionAsync("() => document.getAnimations().filter((a) => !(a.animationName && a.effect?.target?.classList?.contains('nt')) && a.effect?.getComputedTiming().endTime !== Infinity).every((a) => a.playState !== 'running')", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "() => document.getAnimations().filter((a) => !(a.animationName && a.effect?.target?.classList?.contains('nt')) && a.effect?.getComputedTiming().endTime !== Infinity).every((a) => a.playState !== 'running')", null, new() { PollingInterval = 20 });
 
     private static async Task ShowAsync(IPage page, string button)
     {
         await page.EvaluateAsync(Holds);
         await page.Locator("main button", new() { HasTextRegex = new Regex($"^{Regex.Escape(button)}$", RegexOptions.None, TimeSpan.FromSeconds(1)) }).First.ClickAsync();
         await page.WaitForSelectorAsync(".notice:popover-open > .nt");
-        await page.WaitForFunctionAsync("() => document.querySelector('.notice:popover-open')?._i", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "() => document.querySelector('.notice:popover-open')?._i", null, new() { PollingInterval = 20 });
     }
 
     /// <summary>Waits until no card of the deck is moving: only their expiries play.</summary>
     private static async Task StillAsync(IPage page) =>
-        await page.WaitForFunctionAsync("() => [...document.querySelectorAll('.notice > .nt')].every(x => x.getAnimations().every(a => a.animationName))", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "() => [...document.querySelectorAll('.notice > .nt')].every(x => x.getAnimations().every(a => a.animationName))", null, new() { PollingInterval = 20 });
 
     private static async Task<(double X, double Y)> LeftOfAsync(ILocator element, double inset)
     {
@@ -112,10 +112,10 @@ public sealed class GestureWebTests(GalleryHost gallery, Browser browser)
         var card = page.Locator(".notice:popover-open > .nt").Last;
         var from = await LeftOfAsync(card, 40);
         var short20 = await DragAsync(page, from, (20, 0), 1000, () => card.EvaluateAsync<string>("x => x.style.transform"));
-        await page.WaitForFunctionAsync("() => document.querySelector('.notice > .nt').style.transform === ''", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "() => document.querySelector('.notice > .nt').style.transform === ''", null, new() { PollingInterval = 20 });
         await DragAsync(page, from, (60, 0), 1000, NothingAsync);
         var gone = await page.EvaluateAsync<string>("() => window.aiorosOuts.join()");
-        await page.WaitForFunctionAsync("() => !document.querySelector('.notice > .nt')", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "() => !document.querySelector('.notice > .nt')", null, new() { PollingInterval = 20 });
         await page.Context.CloseAsync();
 
         Assert.Equal(("down right 45 0.11", "translate(20px, 0px)", "right", 0), (marks, short20, gone, requests));
@@ -149,7 +149,7 @@ public sealed class GestureWebTests(GalleryHost gallery, Browser browser)
             var requests = 0;
             page.Request += (_, request) => requests += Browser.Sends(request);
             await close.ClickAsync();
-            await page.WaitForFunctionAsync("() => !document.querySelector('.notice > .nt')", null, new() { PollingInterval = 20 });
+            await Browser.UntilAsync(page, "() => !document.querySelector('.notice > .nt')", null, new() { PollingInterval = 20 });
             wrong.AddRange(requests == 0 ? [] : [$"{theme}: {requests} requests"]);
             await page.Context.CloseAsync();
         }
@@ -172,19 +172,19 @@ public sealed class GestureWebTests(GalleryHost gallery, Browser browser)
         const string Read = "() => [...document.querySelectorAll('.notice:popover-open > .nt')].map(x => { const s = getComputedStyle(x); return `${s.translate}|${s.scale}|${x.hasAttribute('data-behind')}|${s.animationPlayState}|${x.style.getPropertyValue('--expire')}` })";
         var page = await OpenAsync("components/sonner");
         await ShowAsync(page, "Show three toasts");
-        await page.WaitForFunctionAsync("() => document.querySelectorAll('.notice:popover-open > .nt').length === 3", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "() => document.querySelectorAll('.notice:popover-open > .nt').length === 3", null, new() { PollingInterval = 20 });
         var deck = await page.Locator(".notice:popover-open").GetAttributeAsync("data-aioros-deck");
         await page.Mouse.MoveAsync(10, 10);
-        await page.WaitForFunctionAsync("() => document.querySelectorAll('.notice > .nt[data-behind]').length === 2", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "() => document.querySelectorAll('.notice > .nt[data-behind]').length === 2", null, new() { PollingInterval = 20 });
         await StillAsync(page);
         var collapsed = await page.EvaluateAsync<string[]>(Read);
         await page.Locator(".notice:popover-open > .nt").Last.HoverAsync();
-        await page.WaitForFunctionAsync("() => !document.querySelector('.notice > .nt[data-behind]')", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "() => !document.querySelector('.notice > .nt[data-behind]')", null, new() { PollingInterval = 20 });
         await StillAsync(page);
         var expanded = await page.EvaluateAsync<string[]>(Read);
         var gaps = await page.EvaluateAsync<double[]>("() => { const b = [...document.querySelectorAll('.notice:popover-open > .nt')].map(x => x.getBoundingClientRect()); return [b[2].top - b[1].bottom, b[1].top - b[0].bottom].map(g => Math.round(g * 10) / 10) }");
         await page.Mouse.MoveAsync(10, 10);
-        await page.WaitForFunctionAsync("() => document.querySelectorAll('.notice > .nt[data-behind]').length === 2", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "() => document.querySelectorAll('.notice > .nt[data-behind]').length === 2", null, new() { PollingInterval = 20 });
         await StillAsync(page);
         var left = await page.EvaluateAsync<string[]>(Read);
         await page.Context.CloseAsync();
@@ -204,13 +204,13 @@ public sealed class GestureWebTests(GalleryHost gallery, Browser browser)
         await ShowAsync(page, "Show Toast");
         await page.EvaluateAsync("() => document.querySelector('.notice > .nt').first = true");
         await page.Locator("main button", new() { HasTextRegex = new Regex("^Show Toast$", RegexOptions.None, TimeSpan.FromSeconds(1)) }).First.ClickAsync();
-        await page.WaitForFunctionAsync("() => document.querySelectorAll('.notice:popover-open > .nt').length === 2", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "() => document.querySelectorAll('.notice:popover-open > .nt').length === 2", null, new() { PollingInterval = 20 });
         const string First = "() => { const x = [...document.querySelectorAll('.notice > .nt')].find(x => x.first); if (!x) return 'replaced'; const s = getComputedStyle(x); return `${s.translate}|${s.scale}|${x.hasAttribute('data-behind')}|${s.animationPlayState}|${s.transitionProperty.includes('translate')} ${s.transitionDuration.split(',')[0]}` }";
         await StillAsync(page);
         var behind = await page.EvaluateAsync<string>(First);
         await page.Locator(".notice:popover-open > .nt").Last.Locator("button", new() { HasText = "Undo" }).ClickAsync();
-        await page.WaitForFunctionAsync("() => document.body.innerText.includes('Undid the event')", null, new() { PollingInterval = 20 });
-        await page.WaitForFunctionAsync("() => document.querySelectorAll('.notice > .nt').length === 1", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "() => document.body.innerText.includes('Undid the event')", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "() => document.querySelectorAll('.notice > .nt').length === 1", null, new() { PollingInterval = 20 });
         await StillAsync(page);
         var front = await page.EvaluateAsync<string>(First);
         await page.Context.CloseAsync();

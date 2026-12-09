@@ -22,7 +22,7 @@ public sealed class DatePostsWebTests(GalleryHost gallery, Browser browser)
             var answered = PostAsync(page);
             await page.Locator($"#fixture td button:text-is('{day}')").First.ClickAsync();
             await answered;
-            await page.WaitForFunctionAsync($"() => [...document.querySelectorAll('#fixture td button')].some((b) => b.textContent === '{day}' && b.closest('td').getAttribute('aria-selected') === {(day == "24" ? "null" : "'true'")})", null, new() { PollingInterval = 20 });
+            await Browser.UntilAsync(page, $"() => [...document.querySelectorAll('#fixture td button')].some((b) => b.textContent === '{day}' && b.closest('td').getAttribute('aria-selected') === {(day == "24" ? "null" : "'true'")})", null, new() { PollingInterval = 20 });
             steps.Add(await SelectedAsync());
         }
 
@@ -42,7 +42,7 @@ public sealed class DatePostsWebTests(GalleryHost gallery, Browser browser)
             var answered = PostAsync(page);
             await page.Locator($"{Open} td button:text-is('{day}')").Nth(nth).ClickAsync();
             await answered;
-            await page.WaitForFunctionAsync($"() => document.querySelector('#fixture [popovertarget]').textContent.includes('{text}')", null, new() { PollingInterval = 20 });
+            await Browser.UntilAsync(page, $"() => document.querySelector('#fixture [popovertarget]').textContent.includes('{text}')", null, new() { PollingInterval = 20 });
             steps.Add($"{(await page.Locator("#fixture [popovertarget]").InnerTextAsync()).Trim()} {await page.Locator(Open).CountAsync()}");
         }
 
@@ -60,7 +60,7 @@ public sealed class DatePostsWebTests(GalleryHost gallery, Browser browser)
         await page.Locator($"{Open} select").SelectOptionAsync(new SelectOptionValue { Label = "Tomorrow" });
         await answered;
         var tomorrow = DateText.Format(DateTime.Today.AddDays(1), CultureInfo.InvariantCulture);
-        await page.WaitForFunctionAsync($"() => [...document.querySelectorAll('#fixture input')].some((i) => i.value === '{tomorrow}')", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, $"() => [...document.querySelectorAll('#fixture input')].some((i) => i.value === '{tomorrow}')", null, new() { PollingInterval = 20 });
         var open = await page.Locator(Open).CountAsync();
         await page.Context.CloseAsync();
         Assert.Equal(1, open);
@@ -91,7 +91,7 @@ public sealed class DatePostsWebTests(GalleryHost gallery, Browser browser)
         var answered = PostAsync(page);
         await page.Locator("[data-aioros-calendar] >> nth=0").Locator("td button:text-is('20')").First.ClickAsync();
         await answered;
-        await page.WaitForFunctionAsync("() => document.querySelector('[data-aioros-calendar] td[aria-selected=true] button')?.textContent === '20'", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "() => document.querySelector('[data-aioros-calendar] td[aria-selected=true] button')?.textContent === '20'", null, new() { PollingInterval = 20 });
         var after = await SelectedAsync();
         await page.Context.CloseAsync();
 

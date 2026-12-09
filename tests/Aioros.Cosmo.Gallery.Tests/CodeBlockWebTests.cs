@@ -73,7 +73,7 @@ public sealed class CodeBlockWebTests(GalleryHost gallery, Browser browser)
 
         var before = await page.EvaluateAsync<string>(Icons);
         await page.ClickAsync("#fixture button[data-aioros-copies]");
-        await page.WaitForFunctionAsync("() => document.querySelector('#fixture button[data-aioros-copies]').hasAttribute('data-copied')", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "() => document.querySelector('#fixture button[data-aioros-copies]').hasAttribute('data-copied')", null, new() { PollingInterval = 20 });
         var copied = await page.EvaluateAsync<string>("() => navigator.clipboard.readText()");
         var after = await page.EvaluateAsync<string>(Icons);
         await page.Clock.RunForAsync(2001);
@@ -133,9 +133,9 @@ public sealed class CodeBlockWebTests(GalleryHost gallery, Browser browser)
         await Browser.KeysAsync(more, flags: true);
         var closed = await more.EvaluateAsync<double>($"() => {Scroller}.getBoundingClientRect().height");
         await more.GetByRole(AriaRole.Button, new() { Name = "Show more" }).ClickAsync();
-        await more.WaitForFunctionAsync($"() => {Scroller}.getBoundingClientRect().height > 300", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(more, $"() => {Scroller}.getBoundingClientRect().height > 300", null, new() { PollingInterval = 20 });
         await more.GetByRole(AriaRole.Button, new() { Name = "Show less" }).ClickAsync();
-        await more.WaitForFunctionAsync($"() => {Scroller}.getBoundingClientRect().height <= 256", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(more, $"() => {Scroller}.getBoundingClientRect().height <= 256", null, new() { PollingInterval = 20 });
         wrong.AddRange(closed == 256 && morePosts() == 0 ? [] : [$"show more: closed {closed}, {morePosts()} requests"]);
         await more.Context.CloseAsync();
 
@@ -143,9 +143,9 @@ public sealed class CodeBlockWebTests(GalleryHost gallery, Browser browser)
         await Browser.KeysAsync(actions, flags: true);
         var wrapped = await actions.EvaluateAsync<double>($"() => {Scroller}.scrollWidth - {Scroller}.clientWidth");
         await actions.GetByRole(AriaRole.Button, new() { Name = "Wrap lines" }).ClickAsync();
-        await actions.WaitForFunctionAsync($"() => {Scroller}.scrollWidth > {Scroller}.clientWidth", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(actions, $"() => {Scroller}.scrollWidth > {Scroller}.clientWidth", null, new() { PollingInterval = 20 });
         await actions.GetByRole(AriaRole.Button, new() { Name = "Wrap lines" }).ClickAsync();
-        await actions.WaitForFunctionAsync($"() => {Scroller}.scrollWidth <= {Scroller}.clientWidth", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(actions, $"() => {Scroller}.scrollWidth <= {Scroller}.clientWidth", null, new() { PollingInterval = 20 });
         wrong.AddRange(wrapped <= 0 && actionPosts() == 0 ? [] : [$"wrap: overflow {wrapped} while wrapped, {actionPosts()} requests"]);
         await actions.Context.CloseAsync();
 
@@ -153,7 +153,7 @@ public sealed class CodeBlockWebTests(GalleryHost gallery, Browser browser)
         const string Shown = "() => getComputedStyle(document.querySelector('#fixture [data-aioros-copies]').parentElement.parentElement).opacity";
         var rest = await floating.EvaluateAsync<string>(Shown);
         await floating.HoverAsync("#fixture [class~=sfx]");
-        await floating.WaitForFunctionAsync($"() => ({Shown})() === '1'", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(floating, $"() => ({Shown})() === '1'", null, new() { PollingInterval = 20 });
         wrong.AddRange(rest == "0" ? [] : [$"floating at rest {rest}"]);
         await floating.Context.CloseAsync();
 

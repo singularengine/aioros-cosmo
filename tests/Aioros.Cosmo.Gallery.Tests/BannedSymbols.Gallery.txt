@@ -46,3 +46,4 @@ T:System.Threading.Mutex;No locks. One owner per state; readers get immutable sn
 T:System.Threading.ReaderWriterLockSlim;No locks. One owner per state; readers get immutable snapshots.
 T:System.Activator;No reflection. Specialize at build time.
 M:System.Type.GetType(System.String);No reflection. Specialize at build time.
+M:Microsoft.Playwright.IPage.WaitForFunctionAsync(System.String,System.Object,Microsoft.Playwright.PageWaitForFunctionOptions);Playwright evaluates a string predicate with eval on every poll, which the Gallery's script-src policy blocks. Wait through Browser.UntilAsync.

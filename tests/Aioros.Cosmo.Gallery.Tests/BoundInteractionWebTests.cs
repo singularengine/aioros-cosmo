@@ -26,14 +26,14 @@ public sealed class BoundInteractionWebTests(GalleryHost gallery, Browser browse
         await dragged;
         var size = double.Parse((await handle.GetAttributeAsync("aria-valuenow"))!, System.Globalization.CultureInfo.InvariantCulture);
         var expected = $"Sidebar: {Math.Round(size, MidpointRounding.AwayFromZero)}%";
-        await page.WaitForFunctionAsync($"({Text}) === '{expected}'");
+        await Browser.UntilAsync(page, $"({Text}) === '{expected}'");
         var afterDrag = (await page.EvaluateAsync<string>(Text), requests);
         var keyed = page.WaitForResponseAsync(response => response.Request.Method == "POST");
         await handle.FocusAsync();
         await page.Keyboard.PressAsync("ArrowRight");
         await keyed;
         var stepped = $"Sidebar: {Math.Round(size + 5, MidpointRounding.AwayFromZero)}%";
-        await page.WaitForFunctionAsync($"({Text}) === '{stepped}'");
+        await Browser.UntilAsync(page, $"({Text}) === '{stepped}'");
         var afterKey = (await page.EvaluateAsync<string>(Text), requests);
         await page.Context.CloseAsync();
 
@@ -54,14 +54,14 @@ public sealed class BoundInteractionWebTests(GalleryHost gallery, Browser browse
         var moved = page.WaitForResponseAsync(response => response.Request.Method == "POST");
         await carousel.Locator("button[data-aioros-slide-to]").Nth(3).ClickAsync();
         await moved;
-        await page.WaitForFunctionAsync($"({Text}) === 'Slide 4 of 5'");
+        await Browser.UntilAsync(page, $"({Text}) === 'Slide 4 of 5'");
         var dots = await carousel.EvaluateAsync<string[]>("(c) => [...c.querySelectorAll('button[data-aioros-slide-to]')].map((b) => getComputedStyle(b.firstElementChild ?? b).backgroundColor)");
         var primary = dots.Select(dot => dot == dots[3]).ToArray();
         var indicated = (await page.EvaluateAsync<string>(Text), requests, string.Join(',', primary), dots[3] != dots[0]);
         var added = page.WaitForResponseAsync(response => response.Request.Method == "POST");
         await page.Locator("main button:text-is('Add a slide')").ClickAsync();
         await added;
-        await page.WaitForFunctionAsync($"({Text}) === 'Slide 4 of 6'");
+        await Browser.UntilAsync(page, $"({Text}) === 'Slide 4 of 6'");
         var grown = await carousel.EvaluateAsync<int[]>("(c) => [c.querySelectorAll('[aria-roledescription=slide]').length, c.querySelectorAll('button[data-aioros-slide-to]').length]");
         await page.Context.CloseAsync();
 
@@ -125,7 +125,7 @@ public sealed class BoundInteractionWebTests(GalleryHost gallery, Browser browse
             var posted = page.WaitForResponseAsync(response => response.Request.Method == "POST");
             await button.ClickAsync();
             await posted;
-            await page.WaitForFunctionAsync($"({Text}) === 'Playground: {expected}'");
+            await Browser.UntilAsync(page, $"({Text}) === 'Playground: {expected}'");
             states.Add($"{await button.GetAttributeAsync("aria-expanded")}:{await page.EvaluateAsync<string>(Text)}:{requests}");
         }
 

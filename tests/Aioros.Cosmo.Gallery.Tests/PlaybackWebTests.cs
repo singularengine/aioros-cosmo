@@ -29,13 +29,13 @@ public sealed class PlaybackWebTests(GalleryHost gallery, Browser browser)
         await page.RunAndWaitForResponseAsync(
             () => page.GotoAsync(new Uri(gallery.Address, "fidelity/" + fixture).ToString()),
             static response => response.Url.Contains("/live?", StringComparison.Ordinal) && response.Url.Contains("plan=", StringComparison.Ordinal));
-        await page.WaitForFunctionAsync("() => document.documentElement.hasAttribute('data-aioros-live')", null, new() { PollingInterval = 10 });
+        await Browser.UntilAsync(page, "() => document.documentElement.hasAttribute('data-aioros-live')", null, new() { PollingInterval = 10 });
         await page.EvaluateAsync(Record);
         return (page, () => posts);
     }
 
     private static Task<IJSHandle> UntilAsync(IPage page, string condition, object? argument = null) =>
-        page.WaitForFunctionAsync($"(arg) => {{ const text = {Text}; const button = (label) => {Button}; return {condition}; }}", argument, new() { PollingInterval = 10 });
+        Browser.UntilAsync(page, $"(arg) => {{ const text = {Text}; const button = (label) => {Button}; return {condition}; }}", argument, new() { PollingInterval = 10 });
 
     /// <summary>Whether the fixture showed a state the condition holds for at any moment since it opened: every change to the document is recorded as it lands (a live update may put a new fixture element in place of the old), so a state the stream passes through quickly is seen however loaded the machine.</summary>
     private static Task<bool> SawAsync(IPage page, string condition, object? argument = null) =>

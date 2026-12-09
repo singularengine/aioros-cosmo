@@ -178,7 +178,7 @@ public sealed class QuestionnaireWebTests(GalleryHost gallery, Browser browser)
         const string Next = "() => [...document.querySelectorAll('#fixture button')].find((b) => b.textContent.trim() === 'Next' && b.checkVisibility()).disabled";
         var before = await waiting.EvaluateAsync<bool>(Next);
         await waiting.ClickAsync("#fixture label:has-text('Project files and tests')");
-        await waiting.WaitForFunctionAsync($"() => !({Next})()", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(waiting, $"() => !({Next})()", null, new() { PollingInterval = 20 });
         wrong.AddRange(before && posts == 0 ? [] : [$"navigation state: Next disabled {before}, {posts} requests"]);
         await waiting.Context.CloseAsync();
 

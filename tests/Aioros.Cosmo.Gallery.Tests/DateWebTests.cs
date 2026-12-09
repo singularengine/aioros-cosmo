@@ -16,10 +16,10 @@ public sealed class DateWebTests(GalleryHost gallery, Browser browser)
             var stops = await page.EvaluateAsync<string[]>("[...document.querySelectorAll('#fixture table[role=grid] button[tabindex=\"0\"]')].map((button) => button.textContent.trim())");
             var june = await page.EvaluateAsync<string>(Selected);
             await page.ClickAsync("#fixture button[aria-label='Go to the Next Month']");
-            await page.WaitForFunctionAsync("() => document.querySelector('#fixture')?.textContent.includes('July')", null, new() { PollingInterval = 20 });
+            await Browser.UntilAsync(page, "() => document.querySelector('#fixture')?.textContent.includes('July')", null, new() { PollingInterval = 20 });
             var july = await page.EvaluateAsync<string>(Selected);
             await page.ClickAsync("#fixture table[role=grid] tbody tr:not([hidden]) button:text-is('18')");
-            await page.WaitForFunctionAsync($"() => {Selected} === '18'", null, new() { PollingInterval = 20 });
+            await Browser.UntilAsync(page, $"() => {Selected} === '18'", null, new() { PollingInterval = 20 });
             await page.Context.CloseAsync();
             var first = days.Length > 0 ? days[0] : string.Empty;
             wrong.AddRange(days.Length == 35 && first == "1" && stops.SequenceEqual(["12"]) && june == "12" && july.Length == 0

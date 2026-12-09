@@ -197,15 +197,15 @@ public sealed class NavigationWebTests(GalleryHost gallery, Browser browser)
 
         await second.Locator("summary").ClickAsync();
         await PressAsync();
-        await page.WaitForFunctionAsync("d => d.open", await first.ElementHandleAsync(), new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "d => d.open", await first.ElementHandleAsync(), new() { PollingInterval = 20 });
         await PressAsync();
-        await page.WaitForFunctionAsync("d => !d.open", await first.ElementHandleAsync(), new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "d => !d.open", await first.ElementHandleAsync(), new() { PollingInterval = 20 });
         var changed = page.WaitForResponseAsync(response => response.Request.Method == "POST");
         await first.Locator("summary").ClickAsync();
         await changed;
         var change = posts[^1];
         await PressAsync();
-        await page.WaitForFunctionAsync("d => !d.open", await first.ElementHandleAsync(), new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "d => !d.open", await first.ElementHandleAsync(), new() { PollingInterval = 20 });
         var state = (await OpenAsync(first), await OpenAsync(second), posts.Count);
         await page.Context.CloseAsync();
 

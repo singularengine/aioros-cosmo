@@ -34,7 +34,7 @@ public sealed class ShellWebTests(GalleryHost gallery, Browser browser)
         var answered = page.WaitForResponseAsync(response => response.Request.Method == "POST");
         await act();
         await answered;
-        await page.WaitForFunctionAsync("() => !document.querySelector('form[aria-busy=true]')", null, new() { PollingInterval = 20 });
+        await Browser.UntilAsync(page, "() => !document.querySelector('form[aria-busy=true]')", null, new() { PollingInterval = 20 });
     }
 
     [Fact]

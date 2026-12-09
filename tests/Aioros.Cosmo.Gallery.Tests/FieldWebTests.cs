@@ -121,7 +121,7 @@ public sealed partial class FieldWebTests(GalleryHost gallery, Browser browser)
         await page.Locator("#updates").ClickAsync();
         await page.ClickAsync("main button:text-is('Save')");
         await page.WaitForSelectorAsync("text=Product updates off");
-        await page.WaitForFunctionAsync("() => !document.getElementById('updates').checked && [...document.querySelectorAll('main div')].every((part) => part.textContent !== 'We send one email a month.' || part.getClientRects().length === 0)");
+        await Browser.UntilAsync(page, "() => !document.getElementById('updates').checked && [...document.querySelectorAll('main div')].every((part) => part.textContent !== 'We send one email a month.' || part.getClientRects().length === 0)");
         var hidden = await page.EvaluateAsync<double>(Gap);
         await page.Context.CloseAsync();
 

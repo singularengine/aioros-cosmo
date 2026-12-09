@@ -252,15 +252,15 @@ public sealed partial class OverlayWebTests(GalleryHost gallery, Browser browser
         var dialog = page.Locator($"dialog[id='{await opener.GetAttributeAsync("commandfor")}']");
         var hidden = await page.GetByRole(AriaRole.Button, new() { Name = close, Exact = true }).CountAsync();
         await opener.ClickAsync();
-        await page.WaitForFunctionAsync("d => d.matches(':modal')", await dialog.ElementHandleAsync());
+        await Browser.UntilAsync(page, "d => d.matches(':modal')", await dialog.ElementHandleAsync());
         await Browser.AtRestAsync(page);
         var focus = await dialog.EvaluateAsync<bool>("d => d.contains(document.activeElement)") ? "in" : "out";
         await page.Keyboard.PressAsync("Escape");
-        await page.WaitForFunctionAsync("d => !d.open", await dialog.ElementHandleAsync());
+        await Browser.UntilAsync(page, "d => !d.open", await dialog.ElementHandleAsync());
         await Browser.AtRestAsync(page);
         var back = await page.EvaluateAsync<string>("() => document.activeElement?.textContent.trim() ?? ''");
         await opener.ClickAsync();
-        await page.WaitForFunctionAsync("d => d.matches(':modal')", await dialog.ElementHandleAsync());
+        await Browser.UntilAsync(page, "d => d.matches(':modal')", await dialog.ElementHandleAsync());
         await Browser.AtRestAsync(page);
         await page.Mouse.ClickAsync(4, 4);
         var outside = await dialog.EvaluateAsync<bool>("d => d.open") ? "kept" : "outside";
@@ -272,12 +272,12 @@ public sealed partial class OverlayWebTests(GalleryHost gallery, Browser browser
         if (await dialog.EvaluateAsync<bool>("d => !d.open"))
         {
             await opener.ClickAsync();
-            await page.WaitForFunctionAsync("d => d.matches(':modal')", await dialog.ElementHandleAsync());
+            await Browser.UntilAsync(page, "d => d.matches(':modal')", await dialog.ElementHandleAsync());
             await Browser.AtRestAsync(page);
         }
 
         await dialog.Locator("button", new() { HasTextRegex = new Regex($"^{Regex.Escape(close)}$", RegexOptions.None, TimeSpan.FromSeconds(1)) }).ClickAsync();
-        await page.WaitForFunctionAsync("d => !d.open", await dialog.ElementHandleAsync());
+        await Browser.UntilAsync(page, "d => !d.open", await dialog.ElementHandleAsync());
         await Browser.AtRestAsync(page);
         var closed = await dialog.EvaluateAsync<bool>("d => d.open") ? "open" : "closed";
         await page.Context.CloseAsync();
