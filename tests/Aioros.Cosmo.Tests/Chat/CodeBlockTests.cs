@@ -342,4 +342,32 @@ public sealed class CodeBlockTests(DesktopSession desktop)
 
         Assert.Equal((2, true, true), found);
     }
+
+    [Fact]
+    [Trait("AC", "CODEBLOCK-14")]
+    public async Task TheActionsMoveBetweenTheHeaderAndTheFloatAsTheTitleIsSetAndClearedAsync()
+    {
+        var found = await desktop.RunAsync(() =>
+        {
+            var copy = new CodeBlockCopyButton { Value = "key: value" };
+            var block = new CodeBlock { Actions = copy, Content = new CodeBlockContent { Content = new TextBlock { Text = "key: value" } } };
+            var window = Windows.Show(new StackPanel { Width = 300, Children = { block } }, ThemeVariant.Light);
+            var header = Windows.Part<ContentPresenter>(block, "PART_Actions");
+            var floating = Windows.Part<ContentPresenter>(block, "PART_Floating");
+            (bool Header, bool Floating) Where() => (header.Child == copy && floating.Child is null, floating.Child == copy && header.Child is null);
+            var before = Where();
+            block.Title = "example.yaml";
+            Windows.Settle();
+            var titled = Where();
+            block.Title = null;
+            Windows.Settle();
+            var cleared = Where();
+            window.Close();
+            return (before, titled, cleared);
+        });
+
+        Assert.Equal((false, true), found.before);
+        Assert.Equal((true, false), found.titled);
+        Assert.Equal((false, true), found.cleared);
+    }
 }

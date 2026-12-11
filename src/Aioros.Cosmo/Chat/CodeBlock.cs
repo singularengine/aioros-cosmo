@@ -2,6 +2,7 @@ using Aioros.Markup;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
+using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Data;
 using Avalonia.Input.Platform;
@@ -30,6 +31,10 @@ public sealed class CodeBlock : ContentControl
     /// <summary>Defines the <see cref="Footer"/> property.</summary>
     public static readonly StyledProperty<object?> FooterProperty = AvaloniaProperty.Register<CodeBlock, object?>(nameof(Footer));
 
+    private ContentPresenter? header;
+
+    private ContentPresenter? floating;
+
     /// <summary>The header's title: a file name or a label, with an optional 16 px icon before it.</summary>
     public object? Title
     {
@@ -51,6 +56,16 @@ public sealed class CodeBlock : ContentControl
         set => SetValue(FooterProperty, value);
     }
 
+    /// <summary>Finds the header's and the floating presenters of the actions and presents them in one.</summary>
+    /// <param name="e">The applied template.</param>
+    protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
+    {
+        base.OnApplyTemplate(e);
+        header = e.NameScope.Find<ContentPresenter>("PART_Actions");
+        floating = e.NameScope.Find<ContentPresenter>("PART_Floating");
+        PresentActions();
+    }
+
     /// <summary>Marks the block <c>:header</c> or <c>:footer</c> as its parts are set.</summary>
     /// <param name="change">The changed property.</param>
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
@@ -60,11 +75,20 @@ public sealed class CodeBlock : ContentControl
         {
             PseudoClasses.Set(":header", Title is not null);
             PseudoClasses.Set(":floating", Title is null && Actions is not null);
+            PresentActions();
         }
         else if (change.Property == FooterProperty)
         {
             PseudoClasses.Set(":footer", Footer is not null);
         }
+    }
+
+    private void PresentActions()
+    {
+        var floats = Title is null && Actions is not null;
+        var (losing, taking) = floats ? (header, floating) : (floating, header);
+        losing?.Content = null;
+        taking?.Content = Actions;
     }
 }
 
