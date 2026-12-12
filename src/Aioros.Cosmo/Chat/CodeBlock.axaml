@@ -122,11 +122,7 @@
         </Panel>
       </ControlTemplate>
     </Setter>
-    <Style Selector="^:not(:floating) /template/ ContentPresenter#PART_Actions">
-      <Setter Property="Content" Value="{TemplateBinding Actions}" />
-    </Style>
     <Style Selector="^:floating /template/ ContentPresenter#PART_Floating">
-      <Setter Property="Content" Value="{TemplateBinding Actions}" />
       <Setter Property="IsVisible" Value="True" />
       <Setter Property="Transitions">
         <Transitions>

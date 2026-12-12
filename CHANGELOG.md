@@ -4,6 +4,14 @@ Every notable change to Aioros.Cosmo, its packages and its templates. The format
 
 ## [Unreleased]
 
+### Changed
+
+- Aioros.Cosmo builds on Aioros 0.1.0-preview.13 and Avalonia 12.2.1.
+
+### Fixed
+
+- A code block with actions whose title is set after it is shown, as a bound `Title` is, no longer throws "already has a visual parent" on Avalonia 12.2: its actions move from the float to the header, one presenter at a time ([#7](https://github.com/singularengine/aioros-cosmo/issues/7)).
+
 ## [0.1.0-preview.2] - 2026-12-09
 
 ### Changed
