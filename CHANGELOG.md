@@ -4,9 +4,11 @@ Every notable change to Aioros.Cosmo, its packages and its templates. The format
 
 ## [Unreleased]
 
+## [0.1.0-preview.3] - 2026-12-12
+
 ### Changed
 
-- Aioros.Cosmo builds on Aioros 0.1.0-preview.13 and Avalonia 12.2.1.
+- Aioros.Cosmo and its template build on Aioros 0.1.0-preview.13 and Avalonia 12.2.1, which bring Aioros's fixes since 0.1.0-preview.8 to every Cosmo app. See [Aioros's changelog](https://github.com/singularengine/aioros/blob/main/CHANGELOG.md).
 
 ### Fixed
 
@@ -28,6 +30,7 @@ Every notable change to Aioros.Cosmo, its packages and its templates. The format
 
 - The first public preview: components, themes, charts and Markdown for Aioros apps, and the `cosmo-app` template.
 
-[Unreleased]: https://github.com/singularengine/aioros-cosmo/compare/v0.1.0-preview.2...HEAD
+[Unreleased]: https://github.com/singularengine/aioros-cosmo/compare/v0.1.0-preview.3...HEAD
+[0.1.0-preview.3]: https://www.nuget.org/packages/Aioros.Cosmo/0.1.0-preview.3
 [0.1.0-preview.2]: https://www.nuget.org/packages/Aioros.Cosmo/0.1.0-preview.2
 [0.1.0-preview.1]: https://www.nuget.org/packages/Aioros.Cosmo/0.1.0-preview.1
