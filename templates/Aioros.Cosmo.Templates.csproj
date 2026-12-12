@@ -3,7 +3,7 @@
     <PackageType>Template</PackageType>
     <IsPackable>true</IsPackable>
     <PackageId>Aioros.Cosmo.Templates</PackageId>
-    <Version>0.1.0-preview.2</Version>
+    <Version>0.1.0-preview.3</Version>
     <Title>Aioros.Cosmo templates</Title>
     <Authors>Aioros contributors</Authors>
     <Description>Templates for Aioros apps built with Aioros.Cosmo: dotnet new cosmo.</Description>

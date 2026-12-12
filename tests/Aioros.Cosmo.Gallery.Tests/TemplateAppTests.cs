@@ -5,7 +5,7 @@ namespace Aioros.Cosmo.Gallery.Tests;
 
 public sealed partial class TemplateAppTests
 {
-    private const string CosmoVersion = "0.1.0-preview.2";
+    private const string CosmoVersion = "0.1.0-preview.3";
 
     [Fact]
     [Trait("AC", "TEMPLATE-01")]

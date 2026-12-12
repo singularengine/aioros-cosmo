@@ -29,14 +29,14 @@
     "AiorosVersion": {
       "type": "parameter",
       "datatype": "text",
-      "defaultValue": "0.1.0-preview.8",
+      "defaultValue": "0.1.0-preview.13",
       "replaces": "AIOROS_VERSION",
       "description": "The Aioros package version."
     },
     "CosmoVersion": {
       "type": "parameter",
       "datatype": "text",
-      "defaultValue": "0.1.0-preview.2",
+      "defaultValue": "0.1.0-preview.3",
       "replaces": "COSMO_VERSION",
       "description": "The Aioros.Cosmo package version."
     },
