@@ -6,7 +6,7 @@ Every notable change to Aioros.Cosmo, its packages and its templates. The format
 
 ### Changed
 
-- Aioros.Cosmo builds on Aioros 0.1.0-preview.12 and Avalonia 12.2.1.
+- Aioros.Cosmo builds on Aioros 0.1.0-preview.13 and Avalonia 12.2.1.
 
 ### Fixed
 
