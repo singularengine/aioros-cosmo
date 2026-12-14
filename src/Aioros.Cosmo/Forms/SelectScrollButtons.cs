@@ -1,3 +1,4 @@
+using Aioros.Cosmo.Timing;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -93,7 +94,7 @@ internal sealed class ListScroller
     private readonly AvaloniaProperty _targetProperty;
     private readonly int _direction;
     private ScrollViewer? _target;
-    private ITimer? _timer;
+    private IDisposable? _timer;
 
     public ListScroller(TemplatedControl button, AvaloniaProperty targetProperty, int direction)
     {
@@ -159,7 +160,7 @@ internal sealed class ListScroller
     {
         if (_timer is null && CanScroll)
         {
-            _timer = Time.CreateTimer(_ => Dispatcher.UIThread.Post(Step), null, Interval, Interval);
+            _timer = UiTimer.Start(Time, Step, Interval, Interval);
         }
     }
 

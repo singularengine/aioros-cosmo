@@ -54,3 +54,6 @@ dotnet_diagnostic.CA1707.severity = none
 [bench/**.cs]
 dotnet_diagnostic.CA1822.severity = none
 dotnet_diagnostic.CA1515.severity = none
+
+[**/Program.Server.cs]
+dotnet_diagnostic.S3903.severity = none

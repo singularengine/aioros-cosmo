@@ -1,6 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:a="https://aioros.dev" xmlns:c="https://aioros.dev/cosmo" xmlns:m="using:Gallery.Models"
-             x:DataType="m:WorkspaceExample" a:Page.Title="Workspace"
+             x:DataType="m:WorkspaceExample" a:Web.Keep="PaletteOpen" a:Page.Title="Workspace"
              a:Page.Description="A complete app layout made with Aioros.Cosmo: a shell with a collapsible icon sidebar, a breadcrumb header, a command palette and a data table, bound to a view model.">
   <StackPanel Spacing="24">
     <StackPanel Spacing="8">

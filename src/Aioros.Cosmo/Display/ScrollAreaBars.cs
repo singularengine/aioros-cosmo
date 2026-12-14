@@ -1,6 +1,6 @@
+using Aioros.Cosmo.Timing;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Threading;
 
 namespace Aioros.Cosmo.Display;
 
@@ -19,7 +19,7 @@ public static class ScrollAreaBars
     public static readonly AttachedProperty<TimeProvider> ClockProperty =
         AvaloniaProperty.RegisterAttached<Control, TimeProvider>("Clock", typeof(ScrollAreaBars), TimeProvider.System, inherits: true);
 
-    private static readonly AttachedProperty<ITimer?> TimerProperty = AvaloniaProperty.RegisterAttached<ScrollViewer, ITimer?>("Timer", typeof(ScrollAreaBars));
+    private static readonly AttachedProperty<IDisposable?> TimerProperty = AvaloniaProperty.RegisterAttached<ScrollViewer, IDisposable?>("Timer", typeof(ScrollAreaBars));
 
     static ScrollAreaBars()
     {
@@ -64,17 +64,16 @@ public static class ScrollAreaBars
     {
         var area = (ScrollViewer)sender!;
         Stop(area);
-        ITimer? timer = null;
-        timer = GetClock(area).CreateTimer(_ => Dispatcher.UIThread.Post(() =>
+        IDisposable? timer = null;
+        timer = UiTimer.Start(GetClock(area), () =>
         {
             if (area.GetValue(TimerProperty) == timer)
             {
                 Stop(area);
                 area.Classes.Set("bars", false);
             }
-        }), null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+        }, TimeSpan.FromMilliseconds(GetHideDelay(area)), Timeout.InfiniteTimeSpan);
         area.SetValue(TimerProperty, timer);
-        timer.Change(TimeSpan.FromMilliseconds(GetHideDelay(area)), Timeout.InfiniteTimeSpan);
     }
 
     private static void Detached(object? sender, EventArgs e)
