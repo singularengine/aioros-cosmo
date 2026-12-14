@@ -1,3 +1,4 @@
+using Aioros.Cosmo.Timing;
 using Aioros.Markup;
 using Avalonia;
 using Avalonia.Controls;
@@ -7,7 +8,6 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Data;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
-using Avalonia.Threading;
 
 namespace Aioros.Cosmo.Chat;
 
@@ -225,7 +225,7 @@ public sealed class CodeBlockCopyButton : Button
     /// <summary>Defines the <see cref="Value"/> property.</summary>
     public static readonly StyledProperty<string?> ValueProperty = AvaloniaProperty.Register<CodeBlockCopyButton, string?>(nameof(Value));
 
-    private ITimer? reset;
+    private IDisposable? reset;
 
     /// <summary>Binds the text the browser copies to <see cref="Value"/>, so a bound value follows the model in the page's plan.</summary>
     public CodeBlockCopyButton() => Bind(Web.CopiesProperty, CompiledBinding.Create<CodeBlockCopyButton, string?>(button => button.Value, source: this, targetNullValue: string.Empty));
@@ -267,7 +267,7 @@ public sealed class CodeBlockCopyButton : Button
         await write(Value ?? string.Empty);
         PseudoClasses.Set(":copied", true);
         reset?.Dispose();
-        reset = TimeProvider.CreateTimer(_ => Dispatcher.UIThread.Post(() => PseudoClasses.Set(":copied", false)), null, TimeSpan.FromSeconds(2), Timeout.InfiniteTimeSpan);
+        reset = UiTimer.Start(TimeProvider, () => PseudoClasses.Set(":copied", false), TimeSpan.FromSeconds(2), Timeout.InfiniteTimeSpan);
     }
 
     /// <summary>Stops the check's clock when the button leaves the tree.</summary>

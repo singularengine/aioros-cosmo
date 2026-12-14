@@ -1,3 +1,4 @@
+using Aioros.Cosmo.Timing;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
@@ -19,7 +20,7 @@ namespace Aioros.Cosmo.Navigation;
 /// </summary>
 public sealed class NavigationMenu : StackPanel
 {
-    private ITimer? _timer;
+    private IDisposable? _timer;
 
     /// <summary>Lays the items out as Radix's list and hooks the pointer and the keys.</summary>
     public NavigationMenu()
@@ -123,7 +124,7 @@ public sealed class NavigationMenu : StackPanel
     private void Schedule(TimeSpan delay, Action action)
     {
         Cancel();
-        _timer = Time.CreateTimer(_ => Dispatcher.UIThread.Post(action), null, delay, Timeout.InfiniteTimeSpan);
+        _timer = UiTimer.Start(Time, action, delay, Timeout.InfiniteTimeSpan);
     }
 
     private void Cancel()

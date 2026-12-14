@@ -8,6 +8,10 @@ Every notable change to Aioros.Cosmo, its packages and its templates. The format
 
 - Aioros.Cosmo and its template build on Aioros 0.1.0-preview.17. The Gallery lists the UI state its commands change in `a:Web.Keep` (an open dialog, sheet, drawer or command palette, the sidebar's state and size, the pagination's page and the loading and failed states), as Aioros asks since 0.1.0-preview.15 (`AIOROS044`), so a later post no longer loses that state. See [Aioros's changelog](https://github.com/singularengine/aioros/blob/main/CHANGELOG.md).
 
+### Fixed
+
+- The timers of the scroll area's bars, the code block's copied check, the select's scroll buttons, the navigation menu's delays and the toasts' expiry tick on the UI thread's own queue (a `DispatcherTimer`) on the system's clock, rather than posting from a thread-pool timer. A tick that fired after the app's dispatcher was shut down or set up again (an Avalonia app closing, or a headless test session that isolates each test) reached a dispatcher that was gone or created a new one on the wrong thread, which crashed the desktop tests. On another clock, a test's fake one, they still tick through that clock.
+
 ## [0.1.0-preview.3] - 2026-12-12
 
 ### Changed

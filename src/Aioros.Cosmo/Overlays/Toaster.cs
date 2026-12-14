@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using Aioros.Cosmo.Timing;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Notifications;
@@ -251,7 +252,7 @@ public sealed class Toaster : Control
     {
         private readonly Toaster _toaster;
         private readonly Toast _toast;
-        private ITimer? _timer;
+        private IDisposable? _timer;
         private TimeSpan _left;
         private long _started;
         private bool _paused;
@@ -278,7 +279,7 @@ public sealed class Toaster : Control
             }
 
             _started = _toaster.TimeProvider.GetTimestamp();
-            _timer = _toaster.TimeProvider.CreateTimer(_ => Dispatcher.UIThread.Post(Expire), null, _left, Timeout.InfiniteTimeSpan);
+            _timer = UiTimer.Start(_toaster.TimeProvider, Expire, _left, Timeout.InfiniteTimeSpan);
         }
 
         public void Pause(bool paused)
