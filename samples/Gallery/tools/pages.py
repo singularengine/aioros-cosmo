@@ -116,10 +116,10 @@ COUNT = """
   </UserControl.Styles>"""
 
 
-def page(route, title, lead, links, sections, styles="", datatype=None, namespaces="", extra=""):
+def page(route, title, lead, links, sections, styles="", datatype=None, namespaces="", extra="", keep=None):
     folder = ROOT / route
     folder.mkdir(parents=True, exist_ok=True)
-    data = namespaces + (f' x:DataType="m:{datatype}"' if datatype else "")
+    data = namespaces + (f' x:DataType="m:{datatype}"' if datatype else "") + (f' a:Web.Keep="{keep}"' if keep else "")
     content = HEAD.format(title=title, lead=escape(lead, quote=True), links="\n".join(badge_link(l) for l in links), styles=styles, datatype=data) + "".join(sections) + extra + TAIL
     (folder / "Page.axaml").write_text(content)
 
@@ -1065,7 +1065,7 @@ page("tooltip", "Tooltip", "A popup that displays information related to an elem
         ("ToolTip.ShowDelay, BetweenShowDelay", "Radix's delayDuration (0 in Cosmo, as shadcn) and skipDelayDuration (300 ms)."),
         ("ToolTip.Placement", "Top in Cosmo (Radix's side); the arrow is drawn for the top side."),
     ]),
-], datatype="OverlayExamples")
+], datatype="OverlayExamples", keep="Unread")
 
 HOVER_CARD = """
               <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
@@ -1310,7 +1310,7 @@ page("dialog", "Dialog", "A window overlaid on either the primary window or anot
         ("c:Dialog.Closes", "A button that closes the dialog it is in (DialogClose)."),
         ("c:OverlayHost.IsHost", "The panel dialogs cover (the window's root in the Gallery)."),
     ]),
-], datatype="OverlayExamples")
+], datatype="OverlayExamples", keep="EditOpen, ShareOpen")
 
 page("alert-dialog", "Alert Dialog", "A modal dialog that interrupts the user with important content and expects a response.", ["shadcn/ui: alert-dialog", "Cosmo: c:AlertDialog", "Web: <dialog> (showModal)"], [
     example("Usage", """
@@ -1362,7 +1362,7 @@ page("alert-dialog", "Alert Dialog", "A modal dialog that interrupts the user wi
         ("Button.IsCancel", "The cancel answer, focused when the dialog opens."),
         ("sm", "The small alert dialog (320 px)."),
     ]),
-], datatype="OverlayExamples")
+], datatype="OverlayExamples", keep="ConfirmOpen, AllowOpen")
 
 page("sheet", "Sheet", "Extends the Dialog component to display content that complements the main content of the screen.", ["shadcn/ui: sheet", "Cosmo: c:Sheet", "Web: <dialog> (showModal)"], [
     example("Usage", f"""
@@ -1414,7 +1414,7 @@ page("sheet", "Sheet", "Extends the Dialog component to display content that com
         ("IsOpen, Content", "As the dialog's."),
         ("Side", "Right (default), Left, Top, Bottom."),
     ]),
-], datatype="OverlayExamples")
+], datatype="OverlayExamples", keep="SheetOpen, Side")
 
 page("drawer", "Drawer", "A panel that slides up from the bottom of the screen.", ["shadcn/ui: drawer", "Cosmo: c:Drawer", "Web: <dialog> (showModal)"], [
     example("Usage", """
@@ -1460,7 +1460,7 @@ page("drawer", "Drawer", "A panel that slides up from the bottom of the screen."
         ("IsOpen, Content", "As the dialog's."),
         ("c:Dialog.Closes", "A button that closes the drawer (DrawerClose)."),
     ]),
-], datatype="OverlayExamples")
+], datatype="OverlayExamples", keep="DrawerOpen, Goal")
 
 page("sonner", "Sonner", "An opinionated toast component.", ["shadcn/ui: sonner", "Cosmo: c:Toaster, c:Toast", "Web: notices (popover)"], [
     example("Usage", """
@@ -1562,7 +1562,7 @@ page("skeleton", "Skeleton", "Use to show a placeholder while content is loading
         ("Width, Height, CornerRadius", "The placeholder's size and corners (--radius-md by default)."),
         ("Background", "--accent by default."),
     ]),
-], datatype="DisplayExamples")
+], datatype="DisplayExamples", keep="Loading")
 
 page("spinner", "Spinner", "An indicator that can be used to show a loading state.", ["shadcn/ui: spinner", "Cosmo: c:Spinner", "Web: <svg>"], [
     example("Usage", """
@@ -1604,7 +1604,7 @@ page("spinner", "Spinner", "An indicator that can be used to show a loading stat
         ("Width, Height", "16 px by default."),
         ("Foreground", "Inherited from its parent (the button's or badge's text)."),
     ]),
-], datatype="DisplayExamples")
+], datatype="DisplayExamples", keep="Loading")
 
 page("kbd", "Kbd", "Used to display textual user input from keyboard.", ["shadcn/ui: kbd", "Cosmo: c:Kbd, c:KbdGroup", "Web: <div>"], [
     example("Usage", """
@@ -1770,7 +1770,7 @@ page("alert", "Alert", "Displays a callout for user attention.", ["shadcn/ui: al
         ("Icon, Title, Content", "The 16 px icon, the medium title and the description."),
         ("Classes", "destructive."),
     ]),
-], datatype="DisplayExamples")
+], datatype="DisplayExamples", keep="Failed")
 
 page("aspect-ratio", "Aspect Ratio", "Displays content within a desired ratio.", ["shadcn/ui: aspect-ratio", "Cosmo: c:AspectRatio", "Web: sized box"], [
     example("Usage", """
@@ -2193,7 +2193,7 @@ page("accordion", "Accordion", "A vertically stacked set of interactive headings
         ("ItemsSource, ItemTemplate, ContentTemplate", "Items from the model."),
         ("Expander IsExpanded", "Two way; Header and Content for literal items."),
     ]),
-], datatype="NavigationExamples")
+], datatype="NavigationExamples", keep="AccessibleOpen")
 
 page("collapsible", "Collapsible", "An interactive component which expands/collapses a panel.", ["shadcn/ui: collapsible", "Avalonia: Expander with collapsible", "Web: <details>"], [
     example("Usage", """
@@ -2305,7 +2305,7 @@ page("pagination", "Pagination", "Pagination with page navigation, next and prev
         ("c:PaginationPrevious, c:PaginationNext", "Ghost buttons with their chevron; Command, CommandParameter, Content."),
         ("c:PaginationEllipsis", "The hidden pages' ellipsis."),
     ]),
-], datatype="NavigationExamples")
+], datatype="NavigationExamples", keep="Page")
 
 page("button-group", "Button Group", "A container that groups related buttons together with consistent styling.", ["shadcn/ui: button-group", "Cosmo: c:ButtonGroup", "Web: flex row"], [
     example("Usage", """
@@ -2571,7 +2571,7 @@ page("resizable", "Resizable", "Accessible resizable panel groups and layouts wi
         ("c:ResizablePanel", "DefaultSize, Size (two way), MinSize, MaxSize, IsCollapsible, CollapsedSize: percentages of the group."),
         ("c:ResizableHandle", "A GridSplitter: WithHandle; arrows by 5%, Home, End, Enter to collapse, F6 to the next handle."),
     ]),
-], datatype="CompositeExamples")
+], datatype="CompositeExamples", keep="SidebarSize")
 
 page("carousel", "Carousel", "A carousel with motion and swipe built using Embla.", ["shadcn/ui: carousel", "Avalonia: Carousel", "Web: scroll-snap"], [
     example("Usage", f"""
@@ -2677,7 +2677,7 @@ page("command", "Command", "Fast, composable, unstyled command menu.", ["shadcn/
         ("c:CommandSeparator", "A line between groups, hidden while searching."),
         ("c:CommandDialog", "IsOpen (two way), Gesture (Ctrl+K), Trigger, Title."),
     ]),
-], datatype="CompositeExamples")
+], datatype="CompositeExamples", keep="PaletteOpen")
 
 page("combobox", "Combobox", "Autocomplete input and command palette with a list of suggestions.", ["shadcn/ui: combobox", "Cosmo: c:Combobox (Popover + Command)", "Web: a popover"], [
     example("Usage", """
@@ -2878,7 +2878,7 @@ page("sidebar", "Sidebar", "A composable, themeable and customizable sidebar com
         ("c:SidebarMenuItem", "IsCollapsible, IsExpanded (two way): a SidebarMenuButton (IsActive, Tooltip, sm, lg, outline), SidebarMenuSub, SidebarMenuAction, SidebarMenuBadge."),
         ("c:SidebarTrigger, c:SidebarInset", "The toggle button and the main area beside the sidebar."),
     ]),
-], datatype="CompositeExamples")
+], datatype="CompositeExamples", keep="SidebarOpen")
 
 NAV_LINKS = "\n".join(f"""                  <Button Classes="navigation-menu-link" Width="246">
                     <StackPanel>

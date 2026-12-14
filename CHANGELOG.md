@@ -4,6 +4,10 @@ Every notable change to Aioros.Cosmo, its packages and its templates. The format
 
 ## [Unreleased]
 
+### Changed
+
+- Aioros.Cosmo and its template build on Aioros 0.1.0-preview.17. The Gallery lists the UI state its commands change in `a:Web.Keep` (an open dialog, sheet, drawer or command palette, the sidebar's state and size, the pagination's page and the loading and failed states), as Aioros asks since 0.1.0-preview.15 (`AIOROS044`), so a later post no longer loses that state. See [Aioros's changelog](https://github.com/singularengine/aioros/blob/main/CHANGELOG.md).
+
 ## [0.1.0-preview.3] - 2026-12-12
 
 ### Changed

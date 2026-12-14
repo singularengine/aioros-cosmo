@@ -1,5 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:a="https://aioros.dev" xmlns:c="https://aioros.dev/cosmo" xmlns:m="using:Gallery.Models" x:DataType="m:OverlayExamples"
+             xmlns:a="https://aioros.dev" xmlns:c="https://aioros.dev/cosmo" xmlns:m="using:Gallery.Models" x:DataType="m:OverlayExamples" a:Web.Keep="Unread"
              a:Page.Title="Tooltip" a:Page.Description="A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.">
   <StackPanel Spacing="32" MaxWidth="880" HorizontalAlignment="Left">
     <StackPanel Spacing="10">

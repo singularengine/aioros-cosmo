@@ -1,5 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:a="https://aioros.dev" xmlns:c="https://aioros.dev/cosmo" xmlns:m="using:Gallery.Models" x:DataType="m:NavigationExamples"
+             xmlns:a="https://aioros.dev" xmlns:c="https://aioros.dev/cosmo" xmlns:m="using:Gallery.Models" x:DataType="m:NavigationExamples" a:Web.Keep="AccessibleOpen"
              a:Page.Title="Accordion" a:Page.Description="A vertically stacked set of interactive headings that each reveal a section of content.">
   <StackPanel Spacing="32" MaxWidth="880" HorizontalAlignment="Left">
     <StackPanel Spacing="10">
