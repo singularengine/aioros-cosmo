@@ -6,7 +6,7 @@ Every notable change to Aioros.Cosmo, its packages and its templates. The format
 
 ### Changed
 
-- Aioros.Cosmo and its template build on Aioros 0.1.0-preview.17. The Gallery lists the UI state its commands change in `a:Web.Keep` (an open dialog, sheet, drawer or command palette, the sidebar's state and size, the pagination's page and the loading and failed states), as Aioros asks since 0.1.0-preview.15 (`AIOROS044`), so a later post no longer loses that state. See [Aioros's changelog](https://github.com/singularengine/aioros/blob/main/CHANGELOG.md).
+- Aioros.Cosmo and its template build on Aioros 0.1.0-preview.18, which makes its client and server conventions errors in every app. The Gallery keeps its only server registration, the reference images' endpoint, in `Program.Server.cs`, and needs no other change; the template has no server code. Toasts appear again on the web: Aioros answered a command that adds a toast from the page's plan, without the card only its engine writes, and now runs it on the engine when the page holds a notification manager ([aioros#244](https://github.com/singularengine/aioros/pull/244)). The Gallery lists the UI state its commands change in `a:Web.Keep` (an open dialog, sheet, drawer or command palette, the sidebar's state and size, the pagination's page and the loading and failed states), as Aioros asks since 0.1.0-preview.15 (`AIOROS044`), so a later post no longer loses that state. See [Aioros's changelog](https://github.com/singularengine/aioros/blob/main/CHANGELOG.md).
 
 ### Fixed
 
